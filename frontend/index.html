@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Knowledge Chatbot</title>
+    </head>
+
+    <body>
+
+        <h1>Knowledge Chatbot</h1>
+        <div id="chatBox"></div>
+        <input id="messageInput" placeholder="Type your message">
+
+        <button onclick="sendMessage()">
+            Send
+        </button>
+        
+        <p id="responseText"></p>
+
+        <script>
+
+            let chatBox =document.getElementById("chatBox");
+            async function sendMessage() {
+                let messageInput =document.getElementById("messageInput");
+                let message =messageInput.value;
+
+                //Show user message 
+                chatBox.innerHTML += `<p><b>You:</b> ${message}</p>`;
+
+                //Send to backend
+
+
+                let response = await fetch ("http://127.0.0.1:8000/chat",
+                {method: "POST",
+                headers: {
+                    "Content-type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    message: message
+                })
+
+                }
+            );
+
+            let data = await response.json();
+            chatBox.innerHTML += `<p><b>Bot:</b> ${data.response}</p>`;
+            messageInput.value = "";
+                
+            }
+        </script>
+
+    </body>
+</html>
